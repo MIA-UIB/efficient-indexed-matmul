@@ -1,0 +1,20 @@
+[project]
+name = "efficient-indexed-matmul"
+version = "0.1.0"
+authors = [
+    {name = "Marco Sánchez Beeckman", email = "marco.sanchez@uib.es"}
+]
+description = "Memory-efficient indexed matrix multiplication for PyTorch"
+readme = "README.md"
+
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.6.0,<2.7.0"
+]
+
+[build-system]
+requires = [
+    "setuptools",
+    "torch>=2.6.0,<2.7.0",
+]
+build-backend = "setuptools.build_meta"
