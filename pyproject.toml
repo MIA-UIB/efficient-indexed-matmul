@@ -1,20 +1,29 @@
 [project]
 name = "efficient-indexed-matmul"
-version = "0.1.0"
-authors = [
-    {name = "Marco Sánchez Beeckman", email = "marco.sanchez@uib.es"}
-]
-description = "Memory-efficient indexed matrix multiplication for PyTorch"
+version = "1.0.0rc1"
+description = "Indexed matrix multiplications of Neural Nearest Neighbors Networks: PyTorch custom operators (CUDA, LibTorch stable ABI)"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Marco Sánchez Beeckman", email = "marco.sanchez@uib.es" }]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.14"]
 
-requires-python = ">=3.12,<3.13"
-dependencies = [
-    "torch>=2.6.0,<2.7.0"
-]
+[project.optional-dependencies]
+test = ["pytest", "expecttest", "numpy"]
+
+[project.urls]
+Repository = "https://github.com/MIA-UIB/efficient-indexed-matmul"
 
 [build-system]
-requires = [
-    "setuptools",
-    "torch>=2.6.0,<2.7.0",
-]
+requires = ["setuptools>=77", "torch>=2.14"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = false  # the wheel needs the compiled extension, not csrc/
+
+[tool.setuptools.packages.find]
+include = ["efficient_indexed_matmul*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

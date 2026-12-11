@@ -1,36 +1,14 @@
-#include "matmul.h"
+// Schemas of the efficient_indexed_matmul operators (LibTorch stable ABI).
+//
+// The CUDA kernels are registered in cuda/matmul_kernel.cu. The CPU implementation, the fake (meta) kernels for
+// torch.compile and the autograd formula are registered in Python (ops.py).
 
-#include <ATen/core/dispatch/Dispatcher.h>
-#include <torch/extension.h>
-#include <torch/library.h>
-#include <torch/types.h>
+#include <torch/csrc/stable/library.h>
 
-namespace efficient_indexed_matmul {
-
-at::Tensor indexed_matmul1_forward(const at::Tensor& x, const at::Tensor& y, const at::Tensor& I) {
-  static auto op = c10::Dispatcher::singleton()
-                       .findSchemaOrThrow("efficient_indexed_matmul::indexed_matmul1", "")
-                       .typed<decltype(indexed_matmul1_forward)>();
-  return op.call(x, y, I);
+STABLE_TORCH_LIBRARY(efficient_indexed_matmul, m) {
+  m.def("indexed_matmul1(Tensor x, Tensor y, Tensor I) -> Tensor");
+  // A gradient that is not requested is returned as an empty (0,) tensor.
+  m.def(
+      "indexed_matmul1_backward(Tensor grad, Tensor x, Tensor y, Tensor I, bool x_requires_grad, "
+      "bool y_requires_grad) -> (Tensor, Tensor)");
 }
-
-std::tuple<at::Tensor, at::Tensor> indexed_matmul1_backward(
-    const at::Tensor& grad, const at::Tensor& x,
-    const at::Tensor& y, const at::Tensor& I) {
-  static auto op = c10::Dispatcher::singleton()
-                       .findSchemaOrThrow("efficient_indexed_matmul::indexed_matmul1_backward", "")
-                       .typed<decltype(indexed_matmul1_backward)>();
-  return op.call(grad, x, y, I);
-}
-
-PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {}
-
-TORCH_LIBRARY(efficient_indexed_matmul, m) {
-  m.def(TORCH_SELECTIVE_SCHEMA(
-      "efficient_indexed_matmul::indexed_matmul1(Tensor x, Tensor y, Tensor I) -> Tensor"));
-  m.def(TORCH_SELECTIVE_SCHEMA(
-      "efficient_indexed_matmul::indexed_matmul1_backward(Tensor grad, Tensor x, Tensor y, "
-      "Tensor I) -> (Tensor, Tensor)"));
-}
-
-} // namespace efficient_indexed_matmul
