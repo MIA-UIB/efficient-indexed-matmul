@@ -67,7 +67,7 @@ to the [GitHub releases](https://github.com/MIA-UIB/efficient-indexed-matmul/rel
 
 ```toml
 [tool.uv.sources]
-efficient-indexed-matmul = { url = "https://github.com/MIA-UIB/efficient-indexed-matmul/releases/download/v1.0.0rc1/efficient_indexed_matmul-1.0.0rc1-cp310-abi3-manylinux_2_28_x86_64.whl" }
+efficient-indexed-matmul = { url = "https://github.com/MIA-UIB/efficient-indexed-matmul/releases/download/v1.0.0/efficient_indexed_matmul-1.0.0-cp310-abi3-manylinux_2_28_x86_64.whl" }
 ```
 
 or `pip install <wheel URL>`. The wheel ships SASS for compute capabilities 7.5, 8.0, 8.6, 8.9, 9.0, 10.0 and 12.0
@@ -85,7 +85,7 @@ export MAX_JOBS=8
 pip install --no-build-isolation .           # against the installed torch (or let pip build in isolation)
 ```
 
-With uv, from git: `uv add "efficient-indexed-matmul @ git+https://github.com/MIA-UIB/efficient-indexed-matmul@v1.0.0rc1"`
+With uv, from git: `uv add "efficient-indexed-matmul @ git+https://github.com/MIA-UIB/efficient-indexed-matmul@v1.0.0"`
 (the build needs `CUDA_HOME`; add the variables above to `[tool.uv] extra-build-variables` if they must be part of
 the build cache key).
 

@@ -1,6 +1,6 @@
 [project]
 name = "efficient-indexed-matmul"
-version = "1.0.0rc1"
+version = "1.0.0"
 description = "Indexed matrix multiplications of Neural Nearest Neighbors Networks: PyTorch custom operators (CUDA, LibTorch stable ABI)"
 readme = "README.md"
 license = "MIT"
